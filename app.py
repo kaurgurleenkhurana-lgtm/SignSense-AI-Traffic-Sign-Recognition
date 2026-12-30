@@ -10,7 +10,7 @@ from datetime import datetime
 from werkzeug.utils import secure_filename
 
 import numpy as np
-import tensorflow as tf
+
 
 from PIL import Image, UnidentifiedImageError
 
@@ -191,15 +191,16 @@ def get_sign_model():
 
     if _sign_model is None:
 
+        import tensorflow as tf
+
         if not os.path.exists(MODEL_PATH):
             raise FileNotFoundError(
                 "Trained model not found: " + MODEL_PATH
             )
 
-        _sign_model = tf.keras.models.load_model(
-            MODEL_PATH
-        )
+        _sign_model = tf.keras.models.load_model(MODEL_PATH)
 
+    
     return _sign_model
 
 

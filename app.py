@@ -193,6 +193,9 @@ def get_sign_model():
 
         import tensorflow as tf
 
+        # Force TensorFlow to use CPU instead of GPU
+        tf.config.set_visible_devices([], "GPU")
+
         if not os.path.exists(MODEL_PATH):
             raise FileNotFoundError(
                 "Trained model not found: " + MODEL_PATH
@@ -200,7 +203,6 @@ def get_sign_model():
 
         _sign_model = tf.keras.models.load_model(MODEL_PATH)
 
-    
     return _sign_model
 
 

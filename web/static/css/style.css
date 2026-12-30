@@ -1,0 +1,2474 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+/* ==============================
+   GLOBAL SETTINGS
+================================ */
+
+:root {
+    --ink: #242344;
+    --muted: #85849e;
+    --purple: #7657f6;
+    --blue: #39a9ed;
+    --pink: #f16eaa;
+    --orange: #ffad55;
+    --line: #eeedfa;
+    --background: #f8f8ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* ==============================
+   LOGIN / SIGNUP PAGES
+================================ */
+
+.auth-layout {
+    max-width: 1120px;
+    min-height: 690px;
+    margin: 28px auto;
+    background: white;
+    border-radius: 26px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 25px 80px #443c8520;
+}
+
+.visual {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 46px;
+    color: white;
+    background: linear-gradient(
+        145deg,
+        #6549e9,
+        #4c82ed 58%,
+        #ec70b1
+    );
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.logo span {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #a18aff, #f16eaa);
+    color: white;
+    margin-right: 5px;
+}
+
+.logo b {
+    color: #ffe0a8;
+}
+
+.visual-copy {
+    margin-top: 105px;
+    position: relative;
+    z-index: 2;
+}
+
+.visual-copy small,
+.visual-foot {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    color: #eee9ff;
+}
+
+.visual-copy h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.visual-copy em {
+    font-style: normal;
+    color: #ffe0a8;
+}
+
+.visual-copy p {
+    max-width: 350px;
+    line-height: 1.8;
+    color: #f3f0ff;
+}
+
+.road {
+    position: absolute;
+    right: 30px;
+    bottom: 70px;
+    width: 290px;
+    height: 150px;
+}
+
+.road:before {
+    content: '';
+    position: absolute;
+    right: 65px;
+    bottom: -75px;
+    width: 120px;
+    height: 260px;
+    transform: rotate(28deg);
+    background: #ffffff13;
+    border-left: 3px dashed #ffffff70;
+    border-right: 3px dashed #ffffff70;
+}
+
+.stop,
+.yield {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-weight: 800;
+    z-index: 1;
+    box-shadow: 0 10px 20px #34256a30;
+}
+
+.stop {
+    top: 0;
+    left: 10px;
+    width: 70px;
+    height: 70px;
+    background: #ff687f;
+    clip-path: polygon(
+        30% 0, 70% 0, 100% 30%, 100% 70%,
+        70% 100%, 30% 100%, 0 70%, 0 30%
+    );
+    font-size: 12px;
+}
+
+.yield {
+    right: 0;
+    top: 65px;
+    width: 70px;
+    height: 70px;
+    background: white;
+    color: #f16eaa;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    font-size: 43px;
+    padding-bottom: 16px;
+}
+
+.dot {
+    position: absolute;
+    right: 110px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffd78e;
+}
+
+.visual-foot {
+    position: absolute;
+    bottom: 24px;
+    left: 46px;
+}
+
+.form-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+}
+
+.form-wrap {
+    width: 100%;
+    max-width: 370px;
+}
+
+.kicker {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    color: var(--purple);
+    font-weight: 800;
+}
+
+.form-wrap h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin: 10px 0;
+}
+
+.sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+}
+
+.auth-form > label:not(.check) {
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auth-form input:not([type=checkbox]) {
+    padding: 14px;
+    border: 1px solid #e7e6f2;
+    border-radius: 10px;
+    background: #fcfcff;
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: #907af7;
+    box-shadow: 0 0 0 4px #8066f51a;
+}
+
+.inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.inline a,
+.switch a {
+    color: #7058e8;
+    font-weight: 700;
+}
+
+.check {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.check input {
+    accent-color: var(--purple);
+}
+
+.btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 14px;
+    color: white;
+    background: linear-gradient(
+        110deg,
+        var(--purple),
+        #527eea 55%,
+        var(--blue)
+    );
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 22px #7761e63b;
+}
+
+.btn b {
+    margin-left: 14px;
+}
+
+.switch {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+.notice {
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+    color: #9998ad;
+    margin-top: 20px;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+/* ==============================
+   PUBLIC HOMEPAGE
+================================ */
+
+.dash-body {
+    min-height: 100vh;
+    background: #f8f8ff;
+}
+
+/* Main page container */
+
+.dashboard {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 45px 45px;
+}
+
+/* Top navigation */
+
+.dash-top {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.dash-top .brand {
+    display: inline-flex;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    margin-right: 10px;
+}
+
+.dash-top .brand b {
+    color: var(--orange);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.login-btn {
+    padding: 12px 25px;
+    border: 1.5px solid var(--purple);
+    border-radius: 11px;
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.get-started-btn {
+    padding: 13px 24px;
+    border-radius: 11px;
+    background: linear-gradient(
+        110deg,
+        var(--purple),
+        var(--blue)
+    );
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 7px 18px #7657f640;
+    transition: .3s;
+}
+
+.login-btn:hover,
+.get-started-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Hero section */
+
+.banner {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    padding: 45px 48px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(
+        110deg,
+        #7254ef,
+        #5279ee 58%,
+        #4cb8e9
+    );
+    box-shadow: 0 15px 35px #6e67e52c;
+    margin-bottom: 28px;
+}
+
+.banner > div:first-child {
+    position: relative;
+    z-index: 2;
+}
+
+.banner small {
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    color: #eee9ff;
+    font-weight: 800;
+}
+
+.banner h2 {
+    font-size: 36px;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.banner p {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 470px;
+    color: #f0efff;
+}
+
+.white-btn {
+    display: inline-block;
+    background: white;
+    color: #5d51d6;
+    padding: 14px 22px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.white-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #30307830;
+}
+
+.traffic {
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 135px;
+    filter: drop-shadow(0 15px 15px #28358a30);
+}
+
+/* Statistics cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.stats article {
+    min-width: 0;
+    min-height: 170px;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #4036820c;
+    transition: .3s;
+}
+
+.stats article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px #40368218;
+}
+
+.stats i {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #f0edff;
+    color: var(--purple);
+    font-style: normal;
+    font-size: 21px;
+}
+
+.stats p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 15px 0 6px;
+}
+
+.stats h3 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.stats small {
+    display: block;
+    font-size: 10px;
+    color: #aaa9bd;
+    margin-top: 7px;
+}
+
+/* Recognition and result sections */
+
+.panels {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 22px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 27px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #4036820c;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.drop {
+    min-height: 190px;
+    margin: 22px 0 15px;
+    border: 1.5px dashed #cfc8f7;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #faf9ff, #f6fbff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drop:hover {
+    border-color: var(--purple);
+    background: #f4f1ff;
+}
+
+.drop strong {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: white;
+    font-size: 25px;
+}
+
+.drop b {
+    font-size: 13px;
+}
+
+.drop span,
+.panel > p {
+    font-size: 11px;
+    color: #9998ad;
+}
+
+.drop input {
+    display: none;
+}
+
+/* Prediction result */
+
+.empty-result {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.empty-result b {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #eeeaff, #e9f7ff);
+    color: var(--purple);
+    font-size: 29px;
+}
+
+.empty-result strong {
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+.empty-result p {
+    max-width: 250px;
+    color: #9998ad;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+/* Image preview */
+
+#preview-wrap {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#preview {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background: #f4f2ff;
+    border-radius: 12px;
+}
+
+/* Recognition history */
+
+.history {
+    margin-top: 25px;
+}
+
+.history p {
+    padding: 22px;
+    text-align: center;
+    background: #fafaff;
+    border-radius: 12px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Footer */
+
+.dash-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 11px;
+    color: #aaa9bd;
+    margin: 30px 2px 10px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+
+    .dashboard {
+        padding: 0 25px 35px;
+    }
+
+    .banner {
+        min-height: 290px;
+    }
+
+    .banner h2 {
+        font-size: 31px;
+    }
+
+    .traffic {
+        right: 7%;
+        font-size: 105px;
+    }
+
+    .panels {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .auth-layout {
+        margin: 12px;
+        display: block;
+        min-height: calc(100vh - 24px);
+    }
+
+    .visual {
+        display: none;
+    }
+
+    .form-side {
+        padding: 35px 23px;
+    }
+
+    .mobile-logo {
+        display: block;
+        margin-bottom: 42px;
+    }
+
+    .form-wrap h2 {
+        font-size: 25px;
+    }
+
+    .dashboard {
+        padding: 0 16px 25px;
+    }
+
+    .dash-top {
+        min-height: 75px;
+        margin-bottom: 15px;
+        gap: 10px;
+    }
+
+    .dash-top .brand {
+        font-size: 17px;
+    }
+
+    .brand-mark {
+        width: 33px;
+        height: 33px;
+        margin-right: 5px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .login-btn,
+    .get-started-btn {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .banner {
+        min-height: 280px;
+        padding: 28px 23px;
+        border-radius: 18px;
+    }
+
+    .banner h2 {
+        font-size: 26px;
+    }
+
+    .banner p {
+        max-width: 75%;
+        font-size: 12px;
+    }
+
+    .traffic {
+        right: 3%;
+        top: 55px;
+        transform: none;
+        font-size: 65px;
+        opacity: .85;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .stats article {
+        min-height: 145px;
+        padding: 20px;
+    }
+
+    .panels {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .dash-footer {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .dash-top .brand {
+        font-size: 15px;
+    }
+
+    .login-btn,
+    .get-started-btn {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .banner h2 {
+        font-size: 23px;
+    }
+
+    .traffic {
+        font-size: 55px;
+    }
+}
+
+/* ===================================
+   GLASS LOGIN AND SIGNUP DESIGN
+=================================== */
+
+.auth-overlay-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #f7f7ff;
+}
+
+/* Website visible behind login */
+
+.auth-backdrop {
+    min-height: 100vh;
+    padding: 0 45px 40px;
+    background: #f8f8ff;
+}
+
+.backdrop-header {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.backdrop-logo {
+    font-size: 23px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.backdrop-logo span {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7657f6, #f16eaa);
+    color: white;
+}
+
+.backdrop-logo b {
+    color: #ffad55;
+}
+
+.backdrop-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.backdrop-nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #77758f;
+}
+
+.backdrop-hero {
+    min-height: 310px;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-radius: 23px;
+    color: white;
+    background: linear-gradient(
+        110deg,
+        #7254ef,
+        #5279ee 58%,
+        #4cb8e9
+    );
+}
+
+.backdrop-hero small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.backdrop-hero h1 {
+    font-size: 35px;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.backdrop-hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 480px;
+}
+
+.backdrop-button {
+    display: inline-block;
+    background: white;
+    color: #7657f6;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+.backdrop-traffic {
+    font-size: 110px;
+    margin-right: 100px;
+}
+
+.backdrop-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.backdrop-cards div {
+    background: white;
+    border: 1px solid #eeedfa;
+    border-radius: 16px;
+    padding: 25px;
+    color: #7657f6;
+    font-size: 23px;
+}
+
+.backdrop-cards h3 {
+    font-size: 15px;
+    color: #242344;
+    margin: 12px 0 7px;
+}
+
+.backdrop-cards p {
+    color: #85849e;
+    font-size: 11px;
+}
+
+/* Overlay */
+
+.auth-shade {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(24, 22, 48, 0.57);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+/* Floating glass card */
+
+.auth-modal {
+    position: fixed;
+    z-index: 11;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(420px, calc(100% - 30px));
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 22px;
+    background: rgba(255,255,255,.91);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 25px 80px rgba(25, 20, 65, .28);
+    max-height: calc(100vh - 30px);
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: #85849e;
+    font-size: 25px;
+}
+
+.modal-logo {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 22px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.modal-logo span {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(135deg, #7657f6, #f16eaa);
+}
+
+.modal-logo b {
+    color: #f16eaa;
+}
+
+.modal-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.modal-heading h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+    color: #242344;
+}
+
+.modal-heading p {
+    font-size: 12px;
+    color: #85849e;
+}
+
+.modal-form {
+    display: grid;
+    gap: 10px;
+}
+
+.modal-form > label:not(.remember) {
+    font-size: 11px;
+    font-weight: 700;
+    color: #55536e;
+    margin-top: 5px;
+}
+
+.modal-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5e2f3;
+    border-radius: 10px;
+    background: #f9f8ff;
+    outline: none;
+    font-size: 12px;
+}
+
+.modal-form input:focus {
+    border-color: #7657f6;
+    box-shadow: 0 0 0 3px rgba(118,87,246,.12);
+}
+
+.modal-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0;
+    font-size: 10px;
+}
+
+.modal-options a {
+    color: #e04d9b;
+    font-weight: 700;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #77758f;
+    font-size: 10px;
+}
+
+.remember input {
+    accent-color: #7657f6;
+}
+
+.modal-submit {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 14px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(
+        100deg,
+        #7657f6,
+        #a34de5,
+        #f16eaa
+    );
+    box-shadow: 0 8px 20px rgba(118,87,246,.25);
+    transition: .3s;
+    margin-top: 10px;
+}
+
+.modal-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(118,87,246,.32);
+}
+
+.modal-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #85849e;
+    margin-top: 22px;
+}
+
+.modal-footer a {
+    color: #7657f6;
+    font-weight: 800;
+}
+
+.modal-notice {
+    text-align: center;
+    font-size: 9px;
+    color: #9998ad;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.signup-modal {
+    width: min(440px, calc(100% - 30px));
+    padding: 25px 32px;
+}
+
+.signup-modal .modal-logo {
+    margin-bottom: 12px;
+}
+
+.signup-modal .modal-heading {
+    margin-bottom: 15px;
+}
+
+.signup-modal .modal-heading h1 {
+    font-size: 24px;
+}
+
+.terms {
+    margin: 8px 0;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .auth-backdrop {
+        padding: 0 15px 25px;
+    }
+
+    .backdrop-header {
+        height: 75px;
+    }
+
+    .backdrop-logo {
+        font-size: 17px;
+    }
+
+    .backdrop-nav {
+        display: none;
+    }
+
+    .backdrop-hero {
+        min-height: 290px;
+        padding: 25px;
+    }
+
+    .backdrop-hero h1 {
+        font-size: 25px;
+    }
+
+    .backdrop-hero p {
+        max-width: 75%;
+        font-size: 11px;
+    }
+
+    .backdrop-traffic {
+        position: absolute;
+        right: 5px;
+        top: 45px;
+        margin: 0;
+        font-size: 55px;
+    }
+
+    .backdrop-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .auth-modal {
+        padding: 25px 22px;
+    }
+
+    .modal-heading h1 {
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   FIXED SIGNUP PAGE - NO SCROLLBAR
+================================= */
+
+.auth-overlay-page {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Keep the background fixed */
+
+.auth-backdrop {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Fixed signup card */
+
+.signup-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 440px;
+    max-width: calc(100vw - 30px);
+
+    max-height: calc(100vh - 36px);
+    height: auto;
+
+    padding: 20px 30px;
+
+    overflow: hidden;
+    scrollbar-width: none;
+
+    border-radius: 22px;
+}
+
+/* Hide scrollbar in all browsers */
+
+.signup-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Compact logo */
+
+.signup-modal .modal-logo {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* Compact heading */
+
+.signup-modal .modal-heading {
+    margin-bottom: 12px;
+}
+
+.signup-modal .modal-heading h1 {
+    font-size: 23px;
+    margin-bottom: 4px;
+}
+
+.signup-modal .modal-heading p {
+    font-size: 11px;
+}
+
+/* Reduce form spacing */
+
+.signup-modal .modal-form {
+    gap: 6px;
+}
+
+.signup-modal .modal-form > label:not(.remember) {
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* Smaller input fields */
+
+.signup-modal .modal-form input:not([type="checkbox"]) {
+    height: 39px;
+    padding: 9px 13px;
+    font-size: 11px;
+}
+
+/* Terms and conditions */
+
+.signup-modal .terms {
+    margin: 5px 0;
+    font-size: 10px;
+}
+
+/* Create account button */
+
+.signup-modal .modal-submit {
+    padding: 12px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* Footer */
+
+.signup-modal .modal-footer {
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+.signup-modal .modal-notice {
+    margin-top: 8px;
+    font-size: 9px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 500px) {
+    .signup-modal {
+        width: calc(100% - 24px);
+        padding: 18px 20px;
+    }
+}
+
+/* Short screen height */
+
+@media (max-height: 700px) {
+    .signup-modal {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .signup-modal .modal-logo {
+        margin-bottom: 5px;
+    }
+
+    .signup-modal .modal-heading {
+        margin-bottom: 7px;
+    }
+
+    .signup-modal .modal-form {
+        gap: 4px;
+    }
+
+    .signup-modal .modal-form input:not([type="checkbox"]) {
+        height: 34px;
+    }
+
+    .signup-modal .modal-footer {
+        margin-top: 8px;
+    }
+}
+
+/* =====================================
+   SIGNSENSE AI - PUBLIC HOMEPAGE
+===================================== */
+
+.dash-body {
+    min-height: 100vh;
+    margin: 0;
+    background: #f8f8ff;
+}
+
+/* Header */
+
+.public-header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeedfa;
+    position: relative;
+    z-index: 5;
+}
+
+.public-logo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.public-logo span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, #7657f6, #f16eaa);
+}
+
+.public-logo b {
+    color: #ffad55;
+}
+
+.public-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+}
+
+.public-nav a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #85849e;
+    transition: .3s;
+}
+
+.public-nav a:hover {
+    color: #7657f6;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+/* Main content */
+
+.dashboard {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 5% 40px;
+}
+
+/* Hero */
+
+.banner {
+    width: 100%;
+    min-height: 325px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 45px 48px;
+    margin: 0 0 28px;
+    border-radius: 22px;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner h1 {
+    font-size: 37px;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.banner p {
+    max-width: 500px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.traffic {
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 125px;
+}
+
+/* Three equal feature cards */
+
+.stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stats article {
+    min-width: 0;
+    min-height: 185px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.stats article h3 {
+    font-size: 16px;
+    margin: 15px 0 7px;
+}
+
+.stats article p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Recognition and result */
+
+.panels {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 20px;
+    margin-top: 28px;
+    align-items: stretch;
+}
+
+.panels .panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.panel h2 {
+    margin: 12px 0;
+}
+
+.about-section {
+    width: 100%;
+    margin-top: 25px;
+    padding: 30px;
+}
+
+.about-section p {
+    max-width: 850px;
+    color: #85849e;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Footer */
+
+.public-footer {
+    width: 100%;
+    margin-top: 35px;
+    padding: 25px 0 5px;
+    border-top: 1px solid #eeedfa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.public-footer p {
+    font-size: 10px;
+    color: #85849e;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+
+    .public-header {
+        padding: 15px 3%;
+        gap: 12px;
+    }
+
+    .public-nav {
+        gap: 13px;
+    }
+
+    .public-logo {
+        font-size: 18px;
+    }
+
+    .dashboard {
+        padding: 25px 3%;
+    }
+
+    .banner {
+        padding: 35px;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .traffic {
+        right: 5%;
+        font-size: 95px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .public-header {
+        min-height: 75px;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+    }
+
+    .public-nav {
+        display: none;
+    }
+
+    .public-logo {
+        font-size: 17px;
+    }
+
+    .public-logo span {
+        width: 34px;
+        height: 34px;
+        margin-right: 6px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .login-btn,
+    .get-started-btn {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .dashboard {
+        padding: 18px 15px 30px;
+    }
+
+    .banner {
+        min-height: 285px;
+        padding: 27px 22px;
+    }
+
+    .banner h1 {
+        font-size: 26px;
+    }
+
+    .banner p {
+        max-width: 75%;
+        font-size: 11px;
+    }
+
+    .traffic {
+        top: 35px;
+        right: 5px;
+        transform: none;
+        font-size: 65px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .stats article {
+        min-height: 145px;
+        padding: 20px;
+    }
+
+    .panels {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-section {
+        padding: 22px;
+    }
+
+    .public-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ======================================
+   SIGNSENSE AI - PREMIUM PURPLE FOOTER
+====================================== */
+
+.sign-footer {
+    width: 100%;
+    position: relative;
+    margin-top: 90px;
+    background: #4c1d95;
+    color: #ffffff;
+}
+
+/* Curved top wave */
+
+.footer-wave {
+    position: absolute;
+    width: 100%;
+    height: 75px;
+    top: -74px;
+    left: 0;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Footer content */
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 5% 25px;
+}
+
+/* Four columns */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 38px;
+}
+
+/* Brand */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    white-space: nowrap;
+}
+
+.footer-logo span {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    margin-right: 9px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #a78bfa, #ec4899);
+    color: white;
+}
+
+.footer-logo b {
+    color: #ffcf87;
+}
+
+.footer-brand > p {
+    max-width: 280px;
+    margin: 17px 0;
+    color: #e3d8f8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Social links */
+
+.social-links {
+    display: flex;
+    gap: 11px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #7657f6;
+    transform: translateY(-4px);
+}
+
+.social-links svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Footer columns */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-column h3 {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.footer-column a {
+    color: #dfd3f4;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #ffcf87;
+    padding-left: 4px;
+}
+
+/* Bottom copyright section */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.17);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: #e3d8f8;
+    font-size: 12px;
+}
+
+.footer-bottom div {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-bottom a:hover {
+    color: #ffcf87;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .footer-brand > p {
+        max-width: 400px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+    .sign-footer {
+        margin-top: 70px;
+    }
+
+    .footer-wave {
+        height: 55px;
+        top: -54px;
+    }
+
+    .footer-content {
+        padding: 20px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 18px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .footer-column h3 {
+        font-size: 10px;
+    }
+
+    .footer-column a {
+        font-size: 11px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .footer-bottom div {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+/* Authentication notification messages */
+
+.flash-message {
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.flash-message.success {
+    background: #e7f8ef;
+    color: #167443;
+    border: 1px solid #bce8ce;
+}
+
+.flash-message.error {
+    background: #fff0f0;
+    color: #c03939;
+    border: 1px solid #f5cccc;
+}
+
+/* =================================
+   LOGIN MODAL - NO SCROLLBAR
+================================= */
+
+.login-modal {
+    width: min(440px, calc(100% - 30px));
+    max-height: calc(100vh - 40px);
+    padding: 22px 30px;
+
+    overflow: hidden;
+    scrollbar-width: none;
+}
+
+.login-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Compact logo */
+.login-modal .modal-logo {
+    margin-bottom: 14px;
+}
+
+/* Heading */
+.login-modal .modal-heading {
+    margin-bottom: 17px;
+}
+
+.login-modal .modal-heading h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.login-modal .modal-heading p {
+    font-size: 11px;
+}
+
+/* Form spacing */
+.login-modal .modal-form {
+    gap: 7px;
+}
+
+.login-modal .modal-form > label:not(.remember) {
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.login-modal .modal-form input:not([type="checkbox"]) {
+    height: 40px;
+    padding: 9px 13px;
+    font-size: 11px;
+}
+
+/* Remember me and forgot password */
+.login-modal .modal-options {
+    margin: 5px 0;
+}
+
+/* Sign in button */
+.login-modal .modal-submit {
+    padding: 12px;
+    margin-top: 5px;
+}
+
+/* Footer */
+.login-modal .modal-footer {
+    margin-top: 13px;
+}
+
+.login-modal .modal-notice {
+    margin-top: 8px;
+}
+
+/* Flash messages */
+.login-modal .flash-message {
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    font-size: 11px;
+}
+
+/* Short screens */
+@media (max-height: 700px) {
+    .login-modal {
+        padding: 14px 25px;
+    }
+
+    .login-modal .modal-logo {
+        margin-bottom: 8px;
+    }
+
+    .login-modal .modal-heading {
+        margin-bottom: 10px;
+    }
+
+    .login-modal .modal-form {
+        gap: 5px;
+    }
+
+    .login-modal .modal-form input:not([type="checkbox"]) {
+        height: 35px;
+    }
+
+    .login-modal .modal-footer {
+        margin-top: 8px;
+    }
+}
+/* Logout button */
+
+.logout-btn {
+    padding: 12px 25px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #7657f6, #f16eaa);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #7657f640;
+}
+
+.welcome-user {
+    color: #7657f6;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =====================================
+   RESET PASSWORD - FIXED GLASS MODAL
+===================================== */
+
+.reset-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(440px, calc(100% - 30px));
+    padding: 25px 30px;
+
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+    scrollbar-width: none;
+
+    border-radius: 22px;
+}
+
+.reset-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Logo */
+.reset-modal .modal-logo {
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+
+/* Heading */
+.reset-modal .modal-heading {
+    margin-bottom: 18px;
+}
+
+.reset-modal .modal-heading h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.reset-modal .modal-heading p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Form */
+.reset-modal .modal-form {
+    gap: 8px;
+}
+
+.reset-modal .modal-form > label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #55536e;
+    margin-top: 4px;
+}
+
+.reset-modal .modal-form input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 14px;
+    font-size: 12px;
+    border: 1px solid #e5e2f3;
+    border-radius: 10px;
+    background: #f9f8ff;
+    outline: none;
+}
+
+.reset-modal .modal-form input:focus {
+    border-color: #7657f6;
+    box-shadow: 0 0 0 3px rgba(118,87,246,.12);
+}
+
+/* Submit button */
+.reset-modal .modal-submit {
+    margin-top: 12px;
+    padding: 13px;
+}
+
+/* Footer */
+.reset-modal .modal-footer {
+    margin-top: 18px;
+    font-size: 11px;
+}
+
+/* Flash messages */
+.reset-modal .flash-message {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+/* Short screens */
+@media (max-height: 700px) {
+    .reset-modal {
+        padding: 16px 25px;
+    }
+
+    .reset-modal .modal-logo {
+        margin-bottom: 8px;
+    }
+
+    .reset-modal .modal-heading {
+        margin-bottom: 10px;
+    }
+
+    .reset-modal .modal-form {
+        gap: 5px;
+    }
+
+    .reset-modal .modal-form input {
+        height: 36px;
+    }
+
+    .reset-modal .modal-submit {
+        margin-top: 7px;
+        padding: 11px;
+    }
+
+    .reset-modal .modal-footer {
+        margin-top: 10px;
+    }
+}
+/* RESET PASSWORD FINAL FIX */
+
+.auth-modal.reset-modal {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 440px !important;
+    max-width: calc(100vw - 30px) !important;
+
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+
+    padding: 22px 30px !important;
+}
+
+.auth-modal.reset-modal::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* ==============================================
+   SIGN SENSE - RESET PASSWORD MODAL FINAL OVERRIDE
+   Also works if reset_password.html only has
+   class="auth-modal" (the form action identifies it).
+============================================== */
+
+.auth-modal.reset-modal,
+.auth-modal:has(form[action*="reset-password"]),
+.auth-modal:has(form[action*="reset_password"]) {
+    position: fixed !important;
+    z-index: 11 !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: min(440px, calc(100vw - 30px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 36px) !important;
+    padding: 22px 30px !important;
+
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+    border-radius: 22px !important;
+    box-sizing: border-box !important;
+}
+
+.auth-modal.reset-modal::-webkit-scrollbar,
+.auth-modal:has(form[action*="reset-password"])::-webkit-scrollbar,
+.auth-modal:has(form[action*="reset_password"])::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}
+
+.auth-modal.reset-modal .modal-logo,
+.auth-modal:has(form[action*="reset-password"]) .modal-logo,
+.auth-modal:has(form[action*="reset_password"]) .modal-logo {
+    margin-bottom: 12px !important;
+}
+
+.auth-modal.reset-modal .modal-heading,
+.auth-modal:has(form[action*="reset-password"]) .modal-heading,
+.auth-modal:has(form[action*="reset_password"]) .modal-heading {
+    margin-bottom: 14px !important;
+}
+
+.auth-modal.reset-modal .modal-heading h1,
+.auth-modal:has(form[action*="reset-password"]) .modal-heading h1,
+.auth-modal:has(form[action*="reset_password"]) .modal-heading h1 {
+    font-size: 24px !important;
+    margin-bottom: 5px !important;
+}
+
+.auth-modal.reset-modal .modal-heading p,
+.auth-modal:has(form[action*="reset-password"]) .modal-heading p,
+.auth-modal:has(form[action*="reset_password"]) .modal-heading p {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+.auth-modal.reset-modal .modal-form,
+.auth-modal:has(form[action*="reset-password"]) .modal-form,
+.auth-modal:has(form[action*="reset_password"]) .modal-form {
+    display: grid !important;
+    gap: 6px !important;
+}
+
+.auth-modal.reset-modal .modal-form > label,
+.auth-modal:has(form[action*="reset-password"]) .modal-form > label,
+.auth-modal:has(form[action*="reset_password"]) .modal-form > label {
+    margin-top: 3px !important;
+    font-size: 10px !important;
+}
+
+.auth-modal.reset-modal .modal-form input:not([type="checkbox"]),
+.auth-modal:has(form[action*="reset-password"]) .modal-form input:not([type="checkbox"]),
+.auth-modal:has(form[action*="reset_password"]) .modal-form input:not([type="checkbox"]) {
+    width: 100% !important;
+    height: 39px !important;
+    padding: 9px 13px !important;
+    font-size: 11px !important;
+}
+
+.auth-modal.reset-modal .modal-submit,
+.auth-modal:has(form[action*="reset-password"]) .modal-submit,
+.auth-modal:has(form[action*="reset_password"]) .modal-submit {
+    margin-top: 8px !important;
+    padding: 12px !important;
+}
+
+.auth-modal.reset-modal .modal-footer,
+.auth-modal:has(form[action*="reset-password"]) .modal-footer,
+.auth-modal:has(form[action*="reset_password"]) .modal-footer {
+    margin-top: 13px !important;
+    font-size: 10px !important;
+}
+
+.auth-modal.reset-modal .flash-message,
+.auth-modal:has(form[action*="reset-password"]) .flash-message,
+.auth-modal:has(form[action*="reset_password"]) .flash-message {
+    padding: 7px 9px !important;
+    margin-bottom: 7px !important;
+    font-size: 10px !important;
+}
+
+@media (max-width: 500px) {
+    .auth-modal.reset-modal,
+    .auth-modal:has(form[action*="reset-password"]),
+    .auth-modal:has(form[action*="reset_password"]) {
+        width: calc(100vw - 24px) !important;
+        padding: 18px 20px !important;
+    }
+}
+
+@media (max-height: 700px) {
+    .auth-modal.reset-modal,
+    .auth-modal:has(form[action*="reset-password"]),
+    .auth-modal:has(form[action*="reset_password"]) {
+        padding: 13px 24px !important;
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    .auth-modal.reset-modal .modal-logo,
+    .auth-modal:has(form[action*="reset-password"]) .modal-logo,
+    .auth-modal:has(form[action*="reset_password"]) .modal-logo {
+        margin-bottom: 7px !important;
+    }
+
+    .auth-modal.reset-modal .modal-heading,
+    .auth-modal:has(form[action*="reset-password"]) .modal-heading,
+    .auth-modal:has(form[action*="reset_password"]) .modal-heading {
+        margin-bottom: 8px !important;
+    }
+
+    .auth-modal.reset-modal .modal-form input:not([type="checkbox"]),
+    .auth-modal:has(form[action*="reset-password"]) .modal-form input:not([type="checkbox"]),
+    .auth-modal:has(form[action*="reset_password"]) .modal-form input:not([type="checkbox"]) {
+        height: 34px !important;
+    }
+
+    .auth-modal.reset-modal .modal-footer,
+    .auth-modal:has(form[action*="reset-password"]) .modal-footer,
+    .auth-modal:has(form[action*="reset_password"]) .modal-footer {
+        margin-top: 8px !important;
+    }
+}
+
+/* =====================================
+   FORGOT PASSWORD - FIXED GLASS MODAL
+===================================== */
+
+.auth-modal.forgot-modal {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: min(440px, calc(100% - 30px));
+    max-height: calc(100vh - 40px);
+
+    padding: 25px 30px;
+    overflow: hidden;
+    scrollbar-width: none;
+
+    border-radius: 22px;
+}
+
+.forgot-modal::-webkit-scrollbar {
+    display: none;
+}
+
+.forgot-modal .modal-logo {
+    margin-bottom: 16px;
+}
+
+.forgot-modal .modal-heading {
+    margin-bottom: 20px;
+}
+
+.forgot-modal .modal-heading h1 {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.forgot-modal .modal-heading p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.forgot-modal .modal-form {
+    gap: 9px;
+}
+
+.forgot-modal .modal-form input:not([type="checkbox"]) {
+    height: 43px;
+    padding: 11px 14px;
+}
+
+.forgot-modal .modal-submit {
+    margin-top: 13px;
+    padding: 13px;
+}
+
+.forgot-modal .modal-footer {
+    margin-top: 20px;
+}
+
+.forgot-modal .modal-notice {
+    margin-top: 12px;
+}
+
+@media (max-height: 700px) {
+    .forgot-modal {
+        padding: 17px 25px;
+    }
+
+    .forgot-modal .modal-logo {
+        margin-bottom: 9px;
+    }
+
+    .forgot-modal .modal-heading {
+        margin-bottom: 11px;
+    }
+
+    .forgot-modal .modal-form {
+        gap: 6px;
+    }
+
+    .forgot-modal .modal-form input:not([type="checkbox"]) {
+        height: 36px;
+    }
+
+    .forgot-modal .modal-submit {
+        margin-top: 7px;
+        padding: 11px;
+    }
+
+    .forgot-modal .modal-footer {
+        margin-top: 10px;
+    }
+}
+.confidence-bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #7957e8, #36a9e9);
+    transition: width 1s ease-in-out;
+}

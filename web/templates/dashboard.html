@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SignSense AI | Traffic Sign Recognition</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dash-body">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="public-header">
+
+        <a href="/" class="public-logo">
+            <span>S</span>
+            SignSense <b>AI</b>
+        </a>
+
+        <nav class="public-nav">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#recognize">Recognition</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('prediction_history') }}">History</a>
+            {% endif %}
+            <a href="#about">About</a>
+        </nav>
+
+        
+<div class="header-actions">
+
+    {% if current_user.is_authenticated %}
+
+        <span class="welcome-user">
+            Hi, {{ current_user.name }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout →
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Login
+        </a>
+
+        <a href="{{ url_for('signup') }}" class="get-started-btn">
+            Get Started →
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="dashboard" id="home">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages" role="status">
+                    {% for category, message in messages %}
+                        <p class="flash-message {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- HERO SECTION -->
+
+        <section class="banner">
+
+            <div class="banner-content">
+
+                <small>TRAFFIC INTELLIGENCE</small>
+
+                <h1>
+                    Make every sign<br>
+                    easier to understand.
+                </h1>
+
+                <p>
+                    Upload a traffic sign image and let our
+                    AI-powered recognition system identify
+                    the sign using deep learning technology.
+                </p>
+
+                <a href="#recognize" class="white-btn">
+                    Try Recognition →
+                </a>
+
+            </div>
+
+            <div class="traffic">
+                🚦
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES / STATISTICS -->
+
+        <section class="stats" id="features">
+
+            <article>
+                <i>◎</i>
+
+                <h3>AI Recognition</h3>
+
+                <p>
+                    Identify different traffic signs
+                    using artificial intelligence.
+                </p>
+            </article>
+
+
+            <article>
+                <i>✦</i>
+
+                <h3>Deep Learning</h3>
+
+                <p>
+                    CNN-based image classification
+                    for traffic sign recognition.
+                </p>
+            </article>
+
+
+            <article>
+                <i>◷</i>
+
+                <h3>Smart Predictions</h3>
+
+                <p>
+                    Get traffic sign predictions
+                    with confidence scores.
+                </p>
+            </article>
+
+        </section>
+
+
+        <!-- RECOGNITION SECTION -->
+
+        <section class="panels" id="recognize">
+
+            <!-- IMAGE UPLOAD -->
+
+            <article class="panel">
+
+                <span class="kicker">AI CLASSIFICATION</span>
+                <h2>Recognize a Traffic Sign</h2>
+                <p>Upload an image to identify the traffic sign.</p>
+
+                <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" id="sign-upload-form">
+                    <label class="drop" for="sign-file">
+                        <strong>↑</strong>
+                        <b>Upload Traffic Sign Image</b>
+                        <span>Click to browse JPG, PNG, WEBP or BMP</span>
+                        <input
+                            type="file"
+                            name="sign_image"
+                            id="sign-file"
+                            accept=".jpg,.jpeg,.png,.webp,.bmp,image/*"
+                            required
+                        >
+                    </label>
+
+                    <div id="preview-wrap" hidden>
+                        <img id="preview" alt="Selected traffic sign">
+                        <span id="file-label"></span>
+                    </div>
+
+                    <p id="file-status">Select an image to begin.</p>
+
+                    <button type="submit" class="get-started-btn" id="predict-button">
+                        Identify Traffic Sign →
+                    </button>
+                </form>
+
+            </article>
+
+
+            <!-- PREDICTION RESULT -->
+
+            <!-- PREDICTION RESULT -->
+
+            <article class="panel ss-prediction-panel" id="prediction-result">
+
+                <span class="kicker">PREDICTION OUTPUT</span>
+                <h2>Recognition Result</h2>
+
+                {% if prediction %}
+                    <div class="ss-result-card">
+                        <div class="ss-result-topline">
+                            <span class="ss-result-icon">✦</span>
+                            <span>AI ANALYSIS COMPLETE</span>
+                            <span class="ss-status-dot"></span>
+                        </div>
+                        {% if image_data %}
+                            <div class="ss-result-image-frame">
+                                <img
+                                    src="data:image/png;base64,{{ image_data }}"
+                                    alt="Uploaded traffic sign"
+                                    class="ss-result-image"
+                                >
+                            </div>
+                        {% endif %}
+                        <span class="ss-result-label">PREDICTED TRAFFIC SIGN</span>
+                        <h3 class="ss-prediction-name">{{ prediction }}</h3>
+                        <div class="ss-confidence-row">
+                            <span>Model confidence</span>
+                            <strong>{{ "%.2f"|format(confidence) }}%</strong>
+                        </div>
+                        <div class="ss-confidence-meter" aria-label="Model confidence meter">
+                            <div class="ss-confidence-meter-heading">
+                                <span>Confidence level</span>
+                                <span class="ss-confidence-value">{{ "%.2f"|format(confidence|default(0, true)|float) }}%</span>
+                            </div>
+                            <div class="ss-confidence-track" role="progressbar"
+                                 aria-valuemin="0" aria-valuemax="100"
+                                 aria-valuenow="{{ confidence|default(0, true)|float }}">
+                                <span class="confidence-bar"
+                                      data-confidence="{{ confidence|default(0, true) }}"></span>
+                            </div>
+                            <div class="ss-confidence-scale"><span>0%</span><span>100%</span></div>
+                        </div>
+                        <p class="ss-result-note">Prediction generated by your trained SignSense AI CNN model.</p>
+                    </div>
+                {% else %}
+                    <div class="empty-result">
+                        <b>✧</b>
+                        <strong>Your result will appear here</strong>
+                        <p>
+                            Upload a traffic sign image and click Identify Traffic Sign.
+                            Your predicted sign and confidence score will appear here.
+                        </p>
+                    </div>
+                {% endif %}
+
+            </article>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="panel about-section" id="about">
+
+            <span class="kicker">ABOUT THE PROJECT</span>
+
+            <h2>Intelligent Traffic Sign Recognition</h2>
+
+            <p>
+                SignSense AI is a traffic sign recognition
+                project developed using Python, TensorFlow,
+                computer vision and convolutional neural
+                networks. It is designed to classify traffic
+                sign images and provide meaningful predictions.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        
+<!-- ================= FOOTER ================= -->
+
+<footer class="sign-footer">
+
+    <!-- Curved wave -->
+    <div class="footer-wave">
+        <svg viewBox="0 0 1440 100"
+             preserveAspectRatio="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <path
+                d="M0,55 C180,100 350,35 550,35
+                   C760,35 900,80 1100,75
+                   C1250,75 1350,65 1440,40
+                   L1440,100 L0,100 Z"
+                fill="#4c1d95"/>
+        </svg>
+    </div>
+
+    <div class="footer-content">
+
+        <div class="footer-grid">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+
+                <a href="/" class="footer-logo">
+                    <span>S</span>
+                    SignSense <b>AI</b>
+                </a>
+
+                <p>
+                    Intelligent traffic sign recognition
+                    powered by Artificial Intelligence
+                    and Deep Learning.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18"
+                                  rx="5" fill="none" stroke="currentColor"
+                                  stroke-width="1.8"/>
+                            <circle cx="12" cy="12" r="4"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8"/>
+                            <circle cx="18" cy="6" r="1"
+                                    fill="currentColor"/>
+                        </svg>
+                    </a>
+
+                    <a href="#" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                              d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.54 2.35 1.1 2.92.84.09-.65.35-1.1.64-1.36-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.55 9.55 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .26.18.57.69.47A10 10 0 0 0 12 2Z"/>
+                        </svg>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                              d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3v11h-3V9Zm5 0h2.9v1.5h.04c.4-.76 1.4-1.56 2.9-1.56 3.1 0 3.66 2.04 3.66 4.7V20h-3v-5.63c0-1.34-.02-3.07-1.87-3.07-1.88 0-2.17 1.46-2.17 2.97V20h-3V9Z"/>
+                        </svg>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product -->
+            <div class="footer-column">
+
+                <h3>PRODUCT</h3>
+
+                <a href="#home">Overview</a>
+                <a href="#features">Features</a>
+                <a href="#recognize">Recognition</a>
+                <a href="#about">Our Technology</a>
+
+            </div>
+
+
+            <!-- Company -->
+            <div class="footer-column">
+
+                <h3>COMPANY</h3>
+
+                <a href="#about">About Us</a>
+                <a href="#about">Our Project</a>
+                <a href="#features">Technology</a>
+                <a href="#recognize">Get Started</a>
+
+            </div>
+
+
+            <!-- Resources -->
+            <div class="footer-column">
+
+                <h3>RESOURCES</h3>
+
+                <a href="#recognize">Documentation</a>
+                <a href="#features">How It Works</a>
+                <a href="#about">Project Information</a>
+                <a href="mailto:contact@signsenseai.com">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom footer -->
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 SignSense AI. All rights reserved.
+            </p>
+
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <style>
+        /* SignSense AI recognition preview and result polish */
+        #preview-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 12px;
+            padding: 12px;
+            border: 1px solid rgba(124, 92, 230, .20);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f8f5ff, #f1f8ff);
+            min-width: 0;
+        }
+        #preview-wrap[hidden] { display: none !important; }
+        #preview {
+            display: block;
+            width: 112px;
+            height: 112px;
+            flex: 0 0 112px;
+            object-fit: contain;
+            padding: 5px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #e7e1fa;
+        }
+        #file-label {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: #51466f;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+        #file-status { margin: 10px 0 14px; color: #77718b; }
+        #predict-button { cursor: pointer; border: 0; }
+        #predict-button:disabled { opacity: .55; cursor: not-allowed; }
+        .ss-result-card {
+            position: relative;
+            overflow: hidden;
+            margin-top: 18px;
+            padding: 22px;
+            border: 1px solid rgba(124, 92, 230, .18);
+            border-radius: 20px;
+            background: radial-gradient(circle at top right, rgba(91, 178, 255, .16), transparent 42%), linear-gradient(145deg, #fbf9ff, #f3f8ff);
+            box-shadow: 0 14px 35px rgba(74, 55, 130, .09);
+        }
+        .ss-result-topline { display:flex; align-items:center; gap:9px; color:#7655d8; font-size:.72rem; font-weight:800; letter-spacing:1.5px; }
+        .ss-result-icon { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; color:#fff; background:linear-gradient(135deg,#7957e8,#38a7e9); font-size:1rem; }
+        .ss-status-dot { width:8px; height:8px; margin-left:auto; border-radius:50%; background:#22c58b; box-shadow:0 0 0 4px rgba(34,197,139,.12); }
+        .ss-result-image-frame { display:grid; place-items:center; width:100%; min-height:170px; margin:18px 0; padding:12px; border:1px solid #e9e4f7; border-radius:15px; background:rgba(255,255,255,.88); }
+        .ss-result-image { display:block; width:100%; max-width:220px; height:170px; object-fit:contain; border-radius:10px; }
+        .ss-result-label { color:#8060df; font-size:.7rem; font-weight:800; letter-spacing:1.6px; }
+        .ss-prediction-name { margin:7px 0 18px; color:#28213f; font-size:clamp(1.35rem,2.5vw,1.8rem); line-height:1.25; }
+        .ss-confidence-row { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#655d78; font-size:.9rem; }
+        .ss-confidence-row strong { color:#6046c5; font-size:1.12rem; }
+        .ss-confidence-meter { margin-top: 17px; padding: 15px 16px 12px; border: 1px solid #e8e2f7; border-radius: 14px; background: rgba(255,255,255,.78); }
+        .ss-confidence-meter-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#625a77; font-size:.84rem; font-weight:650; }
+        .ss-confidence-value { color:#6046c5; font-size:1rem; font-weight:800; font-variant-numeric:tabular-nums; }
+        .ss-confidence-track { height:12px; overflow:hidden; margin-top:11px; border-radius:99px; background:#e6e1f3; box-shadow: inset 0 1px 2px rgba(40,25,80,.08); }
+        .ss-confidence-track .confidence-bar { display:block; width:0%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#7957e8 0%,#5e7df0 55%,#36a9e9 100%); box-shadow:0 2px 8px rgba(91,100,220,.25); transition:width 1.1s cubic-bezier(.2,.75,.25,1); }
+        .ss-confidence-scale { display:flex; justify-content:space-between; margin-top:6px; color:#a09aae; font-size:.68rem; }
+        .ss-result-note { margin:16px 0 0; color:#89839a; font-size:.78rem; line-height:1.5; }
+        @media (max-width: 600px) {
+            #preview { width:88px; height:88px; flex-basis:88px; }
+            .ss-result-card { padding:16px; }
+        }
+    </style>
+
+    <script>
+        // Reliable local preview: show the selected image before submitting.
+        document.addEventListener("DOMContentLoaded", function () {
+            const fileInput = document.getElementById("sign-file");
+            const previewWrap = document.getElementById("preview-wrap");
+            const preview = document.getElementById("preview");
+            const fileLabel = document.getElementById("file-label");
+            const fileStatus = document.getElementById("file-status");
+            const form = document.getElementById("sign-upload-form");
+            const predictButton = document.getElementById("predict-button");
+            if (!fileInput || !previewWrap || !preview || !form) return;
+
+            fileInput.addEventListener("change", function () {
+                const file = fileInput.files && fileInput.files[0];
+
+                preview.removeAttribute("src");
+                previewWrap.hidden = true;
+
+                if (!file) {
+                    if (fileStatus) fileStatus.textContent = "Select an image to begin.";
+                    return;
+                }
+
+                const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/bmp"];
+                if (!allowedTypes.includes(file.type)) {
+                    fileInput.value = "";
+                    if (fileStatus) fileStatus.textContent = "Please choose a JPG, PNG, WEBP or BMP image.";
+                    return;
+                }
+
+                if (fileLabel) fileLabel.textContent = file.name;
+                if (fileStatus) fileStatus.textContent = "Loading image preview...";
+
+                // FileReader creates a data URL that remains available to the preview.
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    preview.onload = function () {
+                        previewWrap.hidden = false;
+                        if (fileStatus) fileStatus.textContent = "Image selected. Ready to identify.";
+                    };
+                    preview.onerror = function () {
+                        previewWrap.hidden = true;
+                        if (fileStatus) fileStatus.textContent = "This image could not be previewed. Please try another image.";
+                    };
+                    preview.src = event.target.result;
+                };
+                reader.onerror = function () {
+                    previewWrap.hidden = true;
+                    if (fileStatus) fileStatus.textContent = "Could not read this image. Please try again.";
+                };
+                reader.readAsDataURL(file);
+            });
+
+            form.addEventListener("submit", function (event) {
+                if (!fileInput.files || !fileInput.files.length) {
+                    event.preventDefault();
+                    if (fileStatus) fileStatus.textContent = "Please select an image before identifying it.";
+                    return;
+                }
+                if (predictButton) {
+                    predictButton.disabled = true;
+                    predictButton.textContent = "Analyzing image...";
+                }
+            });
+
+            // When Flask returns a prediction, bring the result panel into view.
+            const resultCard = document.querySelector(".ss-result-card");
+            const resultPanel = document.getElementById("prediction-result");
+            if (resultCard && resultPanel) {
+                window.setTimeout(function () {
+                    resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+                }, 180);
+            }
+
+            // Animate the confidence meter using the value supplied by Flask.
+            document.querySelectorAll(".confidence-bar").forEach(function (bar) {
+                const rawValue = Number.parseFloat(bar.dataset.confidence || "0");
+                const confidence = Number.isFinite(rawValue)
+                    ? Math.max(0, Math.min(100, rawValue))
+                    : 0;
+                window.requestAnimationFrame(function () {
+                    bar.style.width = confidence + "%";
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

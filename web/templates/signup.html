@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | SignSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-overlay-page">
+
+    <div class="auth-backdrop">
+
+        <header class="backdrop-header">
+            <a class="backdrop-logo" href="/">
+                <span>S</span> SignSense <b>AI</b>
+            </a>
+
+            <div class="backdrop-nav">
+                <a href="/">Home</a>
+                <a href="/">About</a>
+                <a href="/">Features</a>
+                <a href="/">Contact</a>
+            </div>
+        </header>
+
+        <section class="backdrop-hero">
+            <div>
+                <small>TRAFFIC INTELLIGENCE</small>
+                <h1>Make every sign<br>easier to understand.</h1>
+                <p>
+                    Discover intelligent traffic sign recognition
+                    using Artificial Intelligence and Deep Learning.
+                </p>
+                <a href="/" class="backdrop-button">Explore SignSense AI →</a>
+            </div>
+
+            <div class="backdrop-traffic">🚦</div>
+        </section>
+
+        <section class="backdrop-cards">
+            <div>◎<h3>Image Recognition</h3><p>Smart image classification</p></div>
+            <div>✦<h3>Deep Learning</h3><p>CNN-based predictions</p></div>
+            <div>◷<h3>Fast Results</h3><p>Traffic sign identification</p></div>
+        </section>
+
+    </div>
+
+    <div class="auth-shade"></div>
+
+    <div class="auth-modal signup-modal">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+        <a href="/" class="modal-close">×</a>
+
+        <div class="modal-logo">
+            <span>S</span> SignSense <b>AI</b>
+        </div>
+
+        <div class="modal-heading">
+            <h1>Create Account</h1>
+            <p>Join the SignSense AI community</p>
+        </div>
+
+        <form class="modal-form" method="POST" action="{{ url_for('signup') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name"
+                placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                placeholder="Create a password"
+                minlength="8" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password"
+                placeholder="Confirm your password"
+                minlength="8" required>
+
+            <label class="remember terms">
+                <input type="checkbox" required>
+                I agree to the Terms and Privacy Policy.
+            </label>
+
+            <button type="submit" class="modal-submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="modal-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+        <p class="modal-notice" data-notice>
+            Create your account to get started.
+        </p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

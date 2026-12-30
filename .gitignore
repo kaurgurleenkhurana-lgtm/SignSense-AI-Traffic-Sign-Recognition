@@ -1,0 +1,35 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Flask instance and database
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE settings
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dataset
+dataset/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Uploaded prediction images
+web/static/uploads/predictions/*
+!web/static/uploads/predictions/.gitkeep
